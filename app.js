@@ -43,7 +43,7 @@ console.log("Hello World!");
 
 // localStrorage.setItem("customerList", JSON.stringify(customerList));
 // console.log(JSON.parse(localStorage.getItem("customerList")));
-
+//=======================================================================
 let customerList = JSON.parse(localStorage.getItem("customerList")) ||  [];
 
 
@@ -120,3 +120,33 @@ function deleteCustomerOnAction() {
         alert("Customer not found!");
     }
 }
+//===============================================
+
+
+const myHeaders = new Headers();
+myHeaders.append("Content-Type", "application/json");
+myHeaders.append("X-goog-api-key", "");
+
+const raw = JSON.stringify({
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "Who are you?"
+        }
+      ]
+    }
+  ]
+});
+
+const requestOptions = {
+  method: "POST",
+  headers: myHeaders,
+  body: raw,
+  redirect: "follow"
+};
+
+fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
